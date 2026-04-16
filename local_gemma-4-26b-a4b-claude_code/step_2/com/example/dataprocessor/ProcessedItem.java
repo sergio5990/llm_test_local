@@ -1,0 +1,20 @@
+package com.example.dataprocessor;
+
+import java.math.BigDecimal;
+
+/**
+ * Represents the result of processing an item, including its calculated total and category using BigDecimal for precision.
+ */
+public record ProcessedItem(String name, BigDecimal total, String category) {
+    /**
+     * Constructs a ProcessedItem.
+     *
+     * @param name The name of the item.
+     * @param total The calculated total price after discounts.
+     * @param category The category based on the total (e.g., "expensive" or "cheap").
+     */
+    public ProcessedItem {
+        if (name == null) name = "Unnamed";
+        if (total == null) throw new IllegalArgumentException("Total cannot be null");
+    }
+}
